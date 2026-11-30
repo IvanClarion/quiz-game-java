@@ -1,0 +1,254 @@
+[
+  {
+    "id": "L1-01",
+    "topic": "Java Basics",
+    "prompt": "Which method signature serves as the standard entry point of a standalone Java application?",
+    "codeSnippet": "",
+    "choices": [
+      "public static void main(String[] args)",
+      "public void start(String args)",
+      "static int main(String[] args)",
+      "public static String run(String[] args)"
+    ],
+    "correctIndex": 0,
+    "explanation": "The JVM launches a Java application by calling public static void main(String[] args)."
+  },
+  {
+    "id": "L1-02",
+    "topic": "Primitive Types",
+    "prompt": "Which primitive data type is best suited for storing a whole number like 42?",
+    "codeSnippet": "",
+    "choices": [
+      "double",
+      "int",
+      "boolean",
+      "char"
+    ],
+    "correctIndex": 1,
+    "explanation": "int is a 32-bit signed integer primitive used for whole numbers."
+  },
+  {
+    "id": "L1-03",
+    "topic": "Primitive Types",
+    "prompt": "Which Java data type can only hold the values true or false?",
+    "codeSnippet": "",
+    "choices": [
+      "bit",
+      "flag",
+      "boolean",
+      "binary"
+    ],
+    "correctIndex": 2,
+    "explanation": "The boolean primitive type represents exactly two truth values: true and false."
+  },
+  {
+    "id": "L1-04",
+    "topic": "Variables & Constants",
+    "prompt": "Which keyword prevents a variable's value from being reassigned once initialized?",
+    "codeSnippet": "",
+    "choices": [
+      "const",
+      "static",
+      "fixed",
+      "final"
+    ],
+    "correctIndex": 3,
+    "explanation": "In Java, final makes a variable a constant whose value or reference cannot be reassigned."
+  },
+  {
+    "id": "L1-05",
+    "topic": "Operators",
+    "prompt": "Which operator calculates the remainder of dividing one number by another?",
+    "codeSnippet": "",
+    "choices": [
+      "%",
+      "/",
+      "//",
+      "mod"
+    ],
+    "correctIndex": 0,
+    "explanation": "The modulo operator (%) returns the remainder of division, e.g., 10 % 3 equals 1."
+  },
+  {
+    "id": "L1-06",
+    "topic": "Console Output",
+    "prompt": "Which statement prints text to the console and automatically moves the cursor to a new line?",
+    "codeSnippet": "",
+    "choices": [
+      "Console.write(\"Hello\");",
+      "System.out.println(\"Hello\");",
+      "System.print(\"Hello\");",
+      "echo(\"Hello\");"
+    ],
+    "correctIndex": 1,
+    "explanation": "System.out.println() outputs the given value followed by a newline character."
+  },
+  {
+    "id": "L1-07",
+    "topic": "Syntax & Comments",
+    "prompt": "How do you write a single-line comment in Java?",
+    "codeSnippet": "",
+    "choices": [
+      "# This is a comment",
+      "<!-- This is a comment -->",
+      "// This is a comment",
+      "-- This is a comment"
+    ],
+    "correctIndex": 2,
+    "explanation": "Two forward slashes (//) mark a single-line comment ignored by the Java compiler."
+  },
+  {
+    "id": "L1-08",
+    "topic": "Syntax",
+    "prompt": "Which punctuation character terminates standard Java statements?",
+    "codeSnippet": "",
+    "choices": [
+      ":",
+      ".",
+      ",",
+      ";"
+    ],
+    "correctIndex": 3,
+    "explanation": "Every standard Java statement ends with a semicolon (;)."
+  },
+  {
+    "id": "L1-09",
+    "topic": "Primitive Types",
+    "prompt": "Which line correctly declares and initializes a char variable?",
+    "codeSnippet": "",
+    "choices": [
+      "char rank = 'S';",
+      "char rank = \"S\";",
+      "char rank = S;",
+      "character rank = 'S';"
+    ],
+    "correctIndex": 0,
+    "explanation": "Single characters use single quotes ('S'), whereas double quotes create a String."
+  },
+  {
+    "id": "L1-10",
+    "topic": "Operators",
+    "prompt": "Which operator tests whether two primitive int values are equal?",
+    "codeSnippet": "",
+    "choices": [
+      "=",
+      "==",
+      ":=",
+      "==="
+    ],
+    "correctIndex": 1,
+    "explanation": "== compares equality of primitive values, while = is the assignment operator."
+  },
+  {
+    "id": "L1-11",
+    "topic": "Control Flow",
+    "prompt": "Which Java loop is guaranteed to execute its body at least once even if the condition is initially false?",
+    "codeSnippet": "",
+    "choices": [
+      "for loop",
+      "while loop",
+      "do-while loop",
+      "enhanced for-each loop"
+    ],
+    "correctIndex": 2,
+    "explanation": "A do-while loop checks its condition after running the loop body, guaranteeing at least one iteration."
+  },
+  {
+    "id": "L1-12",
+    "topic": "Operators",
+    "prompt": "Which operator represents logical AND (true only when both conditions are true)?",
+    "codeSnippet": "",
+    "choices": [
+      "||",
+      "&=",
+      "AND",
+      "&&"
+    ],
+    "correctIndex": 3,
+    "explanation": "&& is Java's short-circuit logical AND operator."
+  },
+  {
+    "id": "L1-13",
+    "topic": "Arrays",
+    "prompt": "What is the index of the very first element in any Java array?",
+    "codeSnippet": "",
+    "choices": [
+      "0",
+      "1",
+      "-1",
+      "It depends on the array type"
+    ],
+    "correctIndex": 0,
+    "explanation": "Java arrays are zero-indexed, so the first element is always at index 0."
+  },
+  {
+    "id": "L1-14",
+    "topic": "Arrays",
+    "prompt": "Given int[] shields = new int[5];, how do you get the number of elements in the array?",
+    "codeSnippet": "",
+    "choices": [
+      "shields.size()",
+      "shields.length",
+      "shields.length()",
+      "shields.count"
+    ],
+    "correctIndex": 1,
+    "explanation": "Arrays expose a final field named length (without parentheses), unlike String.length()."
+  },
+  {
+    "id": "L1-15",
+    "topic": "Primitive Types",
+    "prompt": "Which primitive type is the default in Java for floating-point decimals such as 3.14?",
+    "codeSnippet": "",
+    "choices": [
+      "float",
+      "decimal",
+      "double",
+      "long"
+    ],
+    "correctIndex": 2,
+    "explanation": "Decimal literals like 3.14 default to double (64-bit floating point) unless suffixed with f."
+  },
+  {
+    "id": "L1-16",
+    "topic": "Control Flow",
+    "prompt": "Which keyword immediately exits the innermost enclosing loop or switch statement?",
+    "codeSnippet": "",
+    "choices": [
+      "stop",
+      "exit",
+      "skip",
+      "break"
+    ],
+    "correctIndex": 3,
+    "explanation": "break exits the current loop or switch block immediately, whereas continue skips to the next iteration."
+  },
+  {
+    "id": "L1-17",
+    "topic": "Data Types",
+    "prompt": "Which of the following is NOT a Java primitive data type?",
+    "codeSnippet": "",
+    "choices": [
+      "String",
+      "byte",
+      "short",
+      "long"
+    ],
+    "correctIndex": 0,
+    "explanation": "String is a reference class (java.lang.String), not one of Java's 8 primitive types."
+  },
+  {
+    "id": "L1-18",
+    "topic": "Objects & Classes",
+    "prompt": "Which keyword allocates memory and invokes a constructor to create a new object?",
+    "codeSnippet": "",
+    "choices": [
+      "create",
+      "new",
+      "class",
+      "make"
+    ],
+    "correctIndex": 1,
+    "explanation": "The new keyword instantiates an object and calls its constructor, e.g., new Hero()."
+  }
+]

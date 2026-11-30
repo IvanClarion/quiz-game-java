@@ -1,0 +1,4 @@
+--patch-module
+com.olympus.quiz=_
+--add-reads
+com.olympus.quiz=ALL-UNNAMED

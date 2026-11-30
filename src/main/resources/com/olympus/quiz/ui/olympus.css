@@ -1,0 +1,334 @@
+/* Olympus Trials: Java Odyssey — Indie Greek Mythology Dark-Stone & Gold Theme */
+
+.root {
+    -fx-background-color: #110E1A;
+    -fx-font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+    -fx-text-fill: #F3EAD8;
+}
+
+.screen-container {
+    -fx-background-color: linear-gradient(to bottom, #161124, #0E0B16);
+}
+
+.stone-card {
+    -fx-background-color: #1B1629;
+    -fx-border-color: #6B5229;
+    -fx-border-width: 2;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 14, 0.2, 0, 4);
+}
+
+.stone-card-glow {
+    -fx-background-color: #1E1830;
+    -fx-border-color: #E5B64E;
+    -fx-border-width: 2;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(229, 182, 78, 0.28), 18, 0.2, 0, 0);
+}
+
+.banner-frame {
+    -fx-background-color: #151026;
+    -fx-border-color: #E5B64E;
+    -fx-border-width: 2;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 2;
+}
+
+.title-heading {
+    -fx-font-family: "Georgia", "Palatino Linotype", serif;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFE18A;
+    -fx-effect: dropshadow(gaussian, rgba(255, 178, 56, 0.45), 16, 0.25, 0, 2);
+}
+
+.section-heading {
+    -fx-font-family: "Georgia", "Palatino Linotype", serif;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFE18A;
+}
+
+.subtitle-text {
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C2B5D6;
+}
+
+.question-prompt {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FAF4E6;
+}
+
+.code-scroll {
+    -fx-background-color: #0D0B15;
+    -fx-border-color: #3D3359 #3D3359 #3D3359 #E5B64E;
+    -fx-border-width: 1.5 1.5 1.5 4;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 10 14 10 14;
+}
+
+.badge-pill {
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 10 4 10;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-background-color: #261E3B;
+    -fx-border-color: #7D6234;
+    -fx-border-width: 1;
+    -fx-text-fill: #F2D28B;
+}
+
+.damage-pill {
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 10 4 10;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-background-color: #361522;
+    -fx-border-color: #D9485F;
+    -fx-border-width: 1;
+    -fx-text-fill: #FF8797;
+}
+
+/* Primary & Secondary Action Buttons */
+.gold-btn {
+    -fx-background-color: linear-gradient(to bottom, #E5B44B, #B87F24);
+    -fx-text-fill: #15101D;
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 24 10 24;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #FFE49E;
+    -fx-border-width: 1.5;
+    -fx-cursor: hand;
+}
+
+.gold-btn:hover {
+    -fx-background-color: linear-gradient(to bottom, #F5CA63, #CC922E);
+    -fx-effect: dropshadow(gaussian, rgba(245, 202, 99, 0.45), 12, 0.2, 0, 0);
+}
+
+.gold-btn:pressed {
+    -fx-background-color: #A56F1B;
+}
+
+.secondary-btn {
+    -fx-background-color: #241D36;
+    -fx-text-fill: #EBDDBB;
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: #6B5633;
+    -fx-border-width: 1.5;
+    -fx-cursor: hand;
+}
+
+.secondary-btn:hover {
+    -fx-background-color: #312748;
+    -fx-border-color: #E5B64E;
+}
+
+.mini-btn {
+    -fx-background-color: #1F1930;
+    -fx-text-fill: #D8CBE6;
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 11 5 11;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #4D3F69;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.mini-btn:hover {
+    -fx-background-color: #2D2445;
+    -fx-border-color: #E5B64E;
+}
+
+/* 4-Choice Battle Tablets */
+.choice-tablet {
+    -fx-background-color: #201A30;
+    -fx-border-color: #544470;
+    -fx-border-width: 2;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-padding: 10 14 10 14;
+    -fx-text-fill: #F5EFE2;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+
+.choice-tablet:hover {
+    -fx-background-color: #2D2444;
+    -fx-border-color: #E5B64E;
+    -fx-effect: dropshadow(gaussian, rgba(229, 182, 78, 0.25), 10, 0.15, 0, 0);
+}
+
+.choice-tablet:disabled {
+    -fx-opacity: 0.92;
+}
+
+.choice-tablet.choice-correct,
+.choice-tablet.choice-correct:disabled {
+    -fx-background-color: #153B2E;
+    -fx-border-color: #42E39B;
+    -fx-text-fill: #DFFFEF;
+    -fx-opacity: 1.0;
+}
+
+.choice-tablet.choice-wrong,
+.choice-tablet.choice-wrong:disabled {
+    -fx-background-color: #421723;
+    -fx-border-color: #FF576E;
+    -fx-text-fill: #FFE3E8;
+    -fx-opacity: 1.0;
+}
+
+.feedback-correct {
+    -fx-background-color: #132E27;
+    -fx-border-color: #3CE09B;
+    -fx-border-width: 1.5;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 10 14 10 14;
+}
+
+.feedback-wrong {
+    -fx-background-color: #33141F;
+    -fx-border-color: #F25268;
+    -fx-border-width: 1.5;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 10 14 10 14;
+}
+
+.auto-advance-bar {
+    -fx-accent: #E5B64E;
+    -fx-background-color: transparent;
+}
+
+.auto-advance-bar > .track {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+    -fx-background-radius: 3;
+}
+
+.auto-advance-bar > .bar {
+    -fx-background-color: #E5B64E;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3;
+}
+
+/* Per-Question Countdown Progress Bar (Green -> Yellow -> Red) */
+.question-timer-bar {
+    -fx-background-color: transparent;
+    -fx-min-height: 12px;
+    -fx-pref-height: 12px;
+    -fx-max-height: 12px;
+}
+
+.question-timer-bar > .track {
+    -fx-background-color: #1D172B;
+    -fx-border-color: #463963;
+    -fx-border-width: 1;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+
+.question-timer-bar > .bar {
+    -fx-background-insets: 1;
+    -fx-background-radius: 5;
+}
+
+.question-timer-bar.timer-green > .bar {
+    -fx-background-color: linear-gradient(to right, #28B87D, #45F0A8);
+}
+
+.question-timer-bar.timer-yellow > .bar {
+    -fx-background-color: linear-gradient(to right, #D99B26, #FFE066);
+}
+
+.question-timer-bar.timer-red > .bar {
+    -fx-background-color: linear-gradient(to right, #C92A42, #FF5C72);
+}
+
+/* Warrior Name Input & Leaderboards */
+.name-input {
+    -fx-background-color: #130F20;
+    -fx-text-fill: #FFF3D6;
+    -fx-prompt-text-fill: #7B6E94;
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 14 10 14;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #6B5229;
+    -fx-border-width: 2;
+}
+
+.name-input:focused {
+    -fx-border-color: #FFE18A;
+    -fx-effect: dropshadow(gaussian, rgba(255, 225, 138, 0.25), 10, 0.2, 0, 0);
+}
+
+.leaderboard-header {
+    -fx-background-color: #251D3A;
+    -fx-border-color: #8C6A32;
+    -fx-border-width: 1.5;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-padding: 9 14 9 14;
+}
+
+.leaderboard-row {
+    -fx-background-color: #161124;
+    -fx-border-color: #302647;
+    -fx-border-width: 1;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 8 14 8 14;
+}
+
+.leaderboard-row-highlight {
+    -fx-background-color: #271E3E;
+    -fx-border-color: #E5B64E;
+    -fx-border-width: 1.5;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 8 14 8 14;
+}
+
+.utility-bar {
+    -fx-background-color: #161124;
+    -fx-border-color: #342A4C;
+    -fx-border-width: 1 0 1 0;
+    -fx-padding: 6 18 6 18;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}

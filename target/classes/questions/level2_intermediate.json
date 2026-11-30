@@ -1,0 +1,254 @@
+[
+  {
+    "id": "L2-01",
+    "topic": "Strings",
+    "prompt": "Why should you use s1.equals(s2) instead of s1 == s2 when comparing two String objects?",
+    "codeSnippet": "",
+    "choices": [
+      "== compares object memory references, while equals() compares character content",
+      "== throws a NullPointerException on Strings",
+      "equals() is always faster because it ignores letter case",
+      "== cannot compile when used with String variables"
+    ],
+    "correctIndex": 0,
+    "explanation": "For objects, == checks if both variables point to the exact same object in memory, whereas String.equals() compares their characters."
+  },
+  {
+    "id": "L2-02",
+    "topic": "Interfaces",
+    "prompt": "Which keyword does a Java class use to adopt a contract defined by an interface?",
+    "codeSnippet": "",
+    "choices": [
+      "extends",
+      "implements",
+      "inherits",
+      "uses"
+    ],
+    "correctIndex": 1,
+    "explanation": "A class uses implements to fulfill one or more interfaces, and extends to inherit from a superclass."
+  },
+  {
+    "id": "L2-03",
+    "topic": "OOP — Polymorphism",
+    "prompt": "What is required to legally overload a method within the same Java class?",
+    "codeSnippet": "",
+    "choices": [
+      "Only changing the return type while keeping parameters identical",
+      "Marking the method with @Override",
+      "Using the same method name with a different parameter list (count, types, or order)",
+      "Declaring the second method as static"
+    ],
+    "correctIndex": 2,
+    "explanation": "Method overloading is resolved at compile time based on the method name and parameter list, not the return type alone."
+  },
+  {
+    "id": "L2-04",
+    "topic": "Inheritance",
+    "prompt": "Which keyword allows a subclass to invoke its parent class's constructor or overridden method?",
+    "codeSnippet": "",
+    "choices": [
+      "parent",
+      "this",
+      "base",
+      "super"
+    ],
+    "correctIndex": 3,
+    "explanation": "super() calls the superclass constructor, and super.method() invokes the parent's version of a method."
+  },
+  {
+    "id": "L2-05",
+    "topic": "Access Modifiers",
+    "prompt": "Which access modifier allows access from the same package AND from subclasses in other packages?",
+    "codeSnippet": "",
+    "choices": [
+      "protected",
+      "private",
+      "default (package-private)",
+      "final"
+    ],
+    "correctIndex": 0,
+    "explanation": "protected grants visibility to all classes in the same package plus subclasses even in different packages."
+  },
+  {
+    "id": "L2-06",
+    "topic": "Collections",
+    "prompt": "Which Java Collection implementation automatically prevents duplicate elements?",
+    "codeSnippet": "",
+    "choices": [
+      "ArrayList",
+      "HashSet",
+      "LinkedList",
+      "PriorityQueue"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sets such as HashSet store unique elements based on hashCode() and equals()."
+  },
+  {
+    "id": "L2-07",
+    "topic": "Exceptions",
+    "prompt": "In a try-catch-finally construct, when does the finally block execute (assuming the JVM does not exit)?",
+    "codeSnippet": "",
+    "choices": [
+      "Only when an exception is thrown and caught",
+      "Only when no exception occurs",
+      "Always, whether an exception is thrown or not",
+      "Only if the catch block is omitted"
+    ],
+    "correctIndex": 2,
+    "explanation": "The finally block runs after try/catch regardless of whether an exception occurred, making it ideal for cleanup."
+  },
+  {
+    "id": "L2-08",
+    "topic": "Strings & Performance",
+    "prompt": "Why is StringBuilder preferred over String concatenation inside a large loop?",
+    "codeSnippet": "",
+    "choices": [
+      "String cannot hold more than 255 characters",
+      "StringBuilder automatically sorts characters alphabetically",
+      "String objects are thread-unsafe in loops",
+      "String is immutable, so repeated + creates many temporary String objects"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because String is immutable, concatenating in a loop allocates a new String on every iteration; StringBuilder mutates a single buffer."
+  },
+  {
+    "id": "L2-09",
+    "topic": "Static Members",
+    "prompt": "What does declaring a field as static inside a class mean?",
+    "codeSnippet": "",
+    "choices": [
+      "One single copy of the field is shared across the class and all its instances",
+      "Each object gets its own private copy that cannot change",
+      "The field can only be accessed inside constructors",
+      "The field is garbage-collected after each method call"
+    ],
+    "correctIndex": 0,
+    "explanation": "A static member belongs to the class itself rather than to any individual object instance."
+  },
+  {
+    "id": "L2-10",
+    "topic": "Exceptions",
+    "prompt": "Which of these is an UNCHECKED exception (a subclass of RuntimeException)?",
+    "codeSnippet": "",
+    "choices": [
+      "IOException",
+      "NullPointerException",
+      "SQLException",
+      "ClassNotFoundException"
+    ],
+    "correctIndex": 1,
+    "explanation": "NullPointerException extends RuntimeException and is unchecked; IOException, SQLException, and ClassNotFoundException are checked."
+  },
+  {
+    "id": "L2-11",
+    "topic": "Abstract Classes vs Interfaces",
+    "prompt": "What can an abstract class have that a Java interface CANNOT have?",
+    "codeSnippet": "",
+    "choices": [
+      "Abstract methods",
+      "Static helper methods",
+      "Instance fields (mutable state) and constructors",
+      "Default method implementations"
+    ],
+    "correctIndex": 2,
+    "explanation": "Abstract classes can declare constructors and non-final instance fields; interface fields are implicitly public static final."
+  },
+  {
+    "id": "L2-12",
+    "topic": "Collections — Maps",
+    "prompt": "What happens when you call map.put(\"Zeus\", 100) on a HashMap that already contains key \"Zeus\" mapped to 50?",
+    "codeSnippet": "",
+    "choices": [
+      "It throws a DuplicateKeyException",
+      "It stores both 50 and 100 in a list under \"Zeus\"",
+      "It ignores the second call and keeps 50",
+      "It replaces 50 with 100 and returns the previous value (50)"
+    ],
+    "correctIndex": 3,
+    "explanation": "HashMap keys are unique; calling put() with an existing key overwrites the old value and returns that previous value."
+  },
+  {
+    "id": "L2-13",
+    "topic": "Polymorphism",
+    "prompt": "Given Warrior w = new Achilles(); where both define strike(), which strike() runs at runtime?",
+    "codeSnippet": "",
+    "choices": [
+      "Achilles.strike() because Java uses dynamic method dispatch on the actual object",
+      "Warrior.strike() because the variable's declared type is Warrior",
+      "Both methods execute in sequence",
+      "It fails to compile unless cast to Achilles"
+    ],
+    "correctIndex": 0,
+    "explanation": "Overridden instance methods are bound dynamically at runtime to the actual object's class (Achilles)."
+  },
+  {
+    "id": "L2-14",
+    "topic": "Final Keyword",
+    "prompt": "What effect does declaring a class as public final class Titan have?",
+    "codeSnippet": "",
+    "choices": [
+      "No instances of Titan can be created",
+      "No other class is allowed to extend (subclass) Titan",
+      "All fields inside Titan automatically become static",
+      "Titan must contain at least one abstract method"
+    ],
+    "correctIndex": 1,
+    "explanation": "A final class cannot be inherited from (for example, java.lang.String is a final class)."
+  },
+  {
+    "id": "L2-15",
+    "topic": "Wrapper Classes",
+    "prompt": "What is autoboxing in Java?",
+    "codeSnippet": "",
+    "choices": [
+      "Automatically wrapping code inside a try-catch block",
+      "Converting a subclass automatically into its superclass",
+      "Automatic conversion of a primitive (e.g., int) into its wrapper object (Integer)",
+      "Automatically resizing an array when it becomes full"
+    ],
+    "correctIndex": 2,
+    "explanation": "Autoboxing converts primitives to their wrapper classes automatically (e.g., int to Integer when adding to List<Integer>)."
+  },
+  {
+    "id": "L2-16",
+    "topic": "Generics",
+    "prompt": "What is the primary benefit of using Generics like List<Hero> instead of a raw List?",
+    "codeSnippet": "",
+    "choices": [
+      "It doubles runtime execution speed",
+      "It allows storing primitive int values directly without wrappers",
+      "It makes the List automatically immutable",
+      "It enforces compile-time type safety and eliminates manual type casting"
+    ],
+    "correctIndex": 3,
+    "explanation": "Generics catch invalid element types at compile time and remove error-prone ClassCastException casts."
+  },
+  {
+    "id": "L2-17",
+    "topic": "Collections",
+    "prompt": "Which List implementation provides O(1) constant-time access by index via list.get(i)?",
+    "codeSnippet": "",
+    "choices": [
+      "ArrayList",
+      "LinkedList",
+      "TreeSet",
+      "HashMap"
+    ],
+    "correctIndex": 0,
+    "explanation": "ArrayList is backed by a contiguous array, enabling O(1) random access by index, whereas LinkedList takes O(n)."
+  },
+  {
+    "id": "L2-18",
+    "topic": "Exceptions",
+    "prompt": "What is the difference between the throw and throws keywords in Java?",
+    "codeSnippet": "",
+    "choices": [
+      "They are interchangeable aliases",
+      "throw explicitly triggers an exception object; throws declares exceptions in a method signature",
+      "throws catches exceptions; throw ignores them",
+      "throw is for checked exceptions only; throws is for errors only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Inside a method body you use throw new Exception(); in the method header you declare throws Exception."
+  }
+]
