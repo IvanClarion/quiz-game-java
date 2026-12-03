@@ -1,0 +1,254 @@
+[
+  {
+    "id": "L3-01",
+    "topic": "Output Tracing — Concatenation",
+    "prompt": "What does this Java snippet print to the console?",
+    "codeSnippet": "int a = 3, b = 4;\nSystem.out.println(a + b + \"5\" + a + b);",
+    "choices": [
+      "7534",
+      "34534",
+      "757",
+      "1234"
+    ],
+    "correctIndex": 0,
+    "explanation": "Evaluation runs left-to-right: 3 + 4 = 7, then 7 + \"5\" becomes \"75\", then \"75\" + 3 -> \"753\", then + 4 -> \"7534\"."
+  },
+  {
+    "id": "L3-02",
+    "topic": "Output Tracing — Increment",
+    "prompt": "Trace the pre-increment and post-increment operators. What is printed?",
+    "codeSnippet": "int x = 5;\nint y = x++ + ++x;\nSystem.out.println(x + \" \" + y);",
+    "choices": [
+      "7 11",
+      "7 12",
+      "6 11",
+      "7 13"
+    ],
+    "correctIndex": 1,
+    "explanation": "x++ yields 5 (x becomes 6); ++x increments x to 7 and yields 7. Thus y = 5 + 7 = 12, and x is 7."
+  },
+  {
+    "id": "L3-03",
+    "topic": "Output Tracing — Loop Control",
+    "prompt": "What value of sum is printed after the loop finishes?",
+    "codeSnippet": "int sum = 0;\nfor (int i = 1; i <= 6; i++) {\n    if (i % 2 == 0) continue;\n    if (i == 5) break;\n    sum += i;\n}\nSystem.out.println(sum);",
+    "choices": [
+      "9",
+      "15",
+      "4",
+      "6"
+    ],
+    "correctIndex": 2,
+    "explanation": "i=1 adds 1 (sum=1), i=2 skips, i=3 adds 3 (sum=4), i=4 skips, and i=5 breaks before adding 5. Final sum is 4."
+  },
+  {
+    "id": "L3-04",
+    "topic": "Output Tracing — Arithmetic",
+    "prompt": "What is the exact console output of this integer math?",
+    "codeSnippet": "int a = 17, b = 5;\nSystem.out.println((a / b) + \":\" + (a % b));",
+    "choices": [
+      "3.4:2",
+      "3:3",
+      "4:2",
+      "3:2"
+    ],
+    "correctIndex": 3,
+    "explanation": "Integer division truncates decimals: 17 / 5 is 3, and the remainder 17 % 5 is 2, printing 3:2."
+  },
+  {
+    "id": "L3-05",
+    "topic": "Output Tracing — Array Aliasing",
+    "prompt": "What is printed when two array references point to the same array?",
+    "codeSnippet": "int[] a = {2, 4, 6};\nint[] b = a;\nb[1] = 10;\nSystem.out.println(a[1] + b[2]);",
+    "choices": [
+      "16",
+      "10",
+      "12",
+      "14"
+    ],
+    "correctIndex": 0,
+    "explanation": "b = a copies the array reference, not the array. Setting b[1] = 10 also changes a[1] to 10, so 10 + 6 = 16."
+  },
+  {
+    "id": "L3-06",
+    "topic": "Output Tracing — Short-Circuit",
+    "prompt": "Trace the short-circuit && expression. What is printed?",
+    "codeSnippet": "int n = 4;\nboolean flag = (n > 10) && (++n > 0);\nSystem.out.println(flag + \" \" + n);",
+    "choices": [
+      "false 5",
+      "false 4",
+      "true 5",
+      "true 4"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because (n > 10) is false, && short-circuits and never evaluates (++n > 0), leaving n unchanged at 4."
+  },
+  {
+    "id": "L3-07",
+    "topic": "Output Tracing — String Immutability",
+    "prompt": "What is printed after these String method calls?",
+    "codeSnippet": "String s = \"Zeus\";\ns.toUpperCase();\ns = s.concat(\"!\");\nSystem.out.println(s);",
+    "choices": [
+      "ZEUS!",
+      "ZEUS",
+      "Zeus!",
+      "Zeus"
+    ],
+    "correctIndex": 2,
+    "explanation": "Strings are immutable: s.toUpperCase() does not modify s because its return value isn't assigned. Only concat(\"!\") is assigned."
+  },
+  {
+    "id": "L3-08",
+    "topic": "Output Tracing — Switch Fall-Through",
+    "prompt": "Watch the break statements carefully! What is printed?",
+    "codeSnippet": "int k = 2;\nString out = \"\";\nswitch (k) {\n    case 1: out += \"A\";\n    case 2: out += \"B\";\n    case 3: out += \"C\"; break;\n    default: out += \"D\";\n}\nSystem.out.println(out);",
+    "choices": [
+      "B",
+      "BCD",
+      "ABC",
+      "BC"
+    ],
+    "correctIndex": 3,
+    "explanation": "k == 2 enters case 2 (\"B\"), has no break so it falls through to case 3 (\"BC\"), then exits at break."
+  },
+  {
+    "id": "L3-09",
+    "topic": "Output Tracing — Pass-by-Value",
+    "prompt": "What does main print after calling boost(hp)?",
+    "codeSnippet": "static void boost(int hp) {\n    hp += 5;\n}\npublic static void main(String[] args) {\n    int hp = 10;\n    boost(hp);\n    System.out.println(hp);\n}",
+    "choices": [
+      "10",
+      "15",
+      "5",
+      "0"
+    ],
+    "correctIndex": 0,
+    "explanation": "Java passes primitives by value: boost() only modifies its local copy of hp, leaving main's hp at 10."
+  },
+  {
+    "id": "L3-10",
+    "topic": "Output Tracing — Recursion",
+    "prompt": "Trace the recursive calls. What does f(5) print?",
+    "codeSnippet": "static int f(int n) {\n    if (n <= 1) return 1;\n    return n + f(n - 2);\n}\n// main:\nSystem.out.println(f(5));",
+    "choices": [
+      "8",
+      "9",
+      "15",
+      "6"
+    ],
+    "correctIndex": 1,
+    "explanation": "f(5) = 5 + f(3) = 5 + 3 + f(1) = 5 + 3 + 1 = 9."
+  },
+  {
+    "id": "L3-11",
+    "topic": "Output Tracing — Polymorphism",
+    "prompt": "Which string is printed via dynamic method dispatch?",
+    "codeSnippet": "class God {\n    String power() { return \"Mortal\"; }\n}\nclass Athena extends God {\n    String power() { return \"Wisdom\"; }\n}\n// main:\nGod g = new Athena();\nSystem.out.println(g.power());",
+    "choices": [
+      "Mortal",
+      "MortalWisdom",
+      "Wisdom",
+      "Compile Error"
+    ],
+    "correctIndex": 2,
+    "explanation": "Overridden instance methods dispatch based on the runtime object type (Athena), printing Wisdom."
+  },
+  {
+    "id": "L3-12",
+    "topic": "Output Tracing — Exceptions",
+    "prompt": "Trace the try-catch-finally flow. What is printed?",
+    "codeSnippet": "String r = \"\";\ntry {\n    r += \"T\";\n    int x = 1 / 0;\n    r += \"X\";\n} catch (ArithmeticException e) {\n    r += \"C\";\n} finally {\n    r += \"F\";\n}\nSystem.out.println(r);",
+    "choices": [
+      "TXCF",
+      "TC",
+      "TF",
+      "TCF"
+    ],
+    "correctIndex": 3,
+    "explanation": "1 / 0 throws ArithmeticException before \"X\" runs; catch appends \"C\", and finally always appends \"F\", yielding TCF."
+  },
+  {
+    "id": "L3-13",
+    "topic": "Output Tracing — Nested Loops",
+    "prompt": "How many times does count++ execute in this nested loop?",
+    "codeSnippet": "int count = 0;\nfor (int i = 0; i < 3; i++) {\n    for (int j = i; j < 3; j++) {\n        count++;\n    }\n}\nSystem.out.println(count);",
+    "choices": [
+      "6",
+      "9",
+      "3",
+      "5"
+    ],
+    "correctIndex": 0,
+    "explanation": "For i=0, j runs 3 times; for i=1, j runs 2 times; for i=2, j runs 1 time. Total = 3 + 2 + 1 = 6."
+  },
+  {
+    "id": "L3-14",
+    "topic": "Output Tracing — Substring",
+    "prompt": "Remember substring(begin, end) is end-exclusive. What is printed?",
+    "codeSnippet": "String word = \"OLYMPUS\";\nString sub = word.substring(1, 5);\nSystem.out.println(sub + \":\" + sub.length());",
+    "choices": [
+      "LYMPU:5",
+      "LYMP:4",
+      "OLYM:4",
+      "YMPU:4"
+    ],
+    "correctIndex": 1,
+    "explanation": "Indices 1..4 of \"OLYMPUS\" are L, Y, M, P (index 5 is excluded), producing \"LYMP\" with length 4."
+  },
+  {
+    "id": "L3-15",
+    "topic": "Output Tracing — Constructors",
+    "prompt": "What is printed when new Perseus() executes?",
+    "codeSnippet": "class Hero {\n    Hero() { System.out.print(\"H\"); }\n}\nclass Perseus extends Hero {\n    Perseus() { System.out.print(\"P\"); }\n}\n// main:\nnew Perseus();",
+    "choices": [
+      "P",
+      "PH",
+      "HP",
+      "H"
+    ],
+    "correctIndex": 2,
+    "explanation": "Every subclass constructor implicitly invokes super() first, running Hero() (\"H\") before Perseus() (\"P\")."
+  },
+  {
+    "id": "L3-16",
+    "topic": "Output Tracing — ArrayList",
+    "prompt": "Watch how indices shift after remove(). What is printed?",
+    "codeSnippet": "List<String> list = new ArrayList<>(List.of(\"A\", \"B\", \"C\", \"D\"));\nlist.remove(1);\nlist.remove(1);\nSystem.out.println(list);",
+    "choices": [
+      "[A, C, D]",
+      "[B, C]",
+      "[C, D]",
+      "[A, D]"
+    ],
+    "correctIndex": 3,
+    "explanation": "First remove(1) removes \"B\" leaving [A, C, D]; second remove(1) removes \"C\" leaving [A, D]."
+  },
+  {
+    "id": "L3-17",
+    "topic": "Output Tracing — Ternary",
+    "prompt": "Evaluate the ternary conditional expression. What is printed?",
+    "codeSnippet": "int a = 8, b = 3;\nint res = (a % b == 2) ? a * 2 : b * 3;\nSystem.out.println(res);",
+    "choices": [
+      "16",
+      "9",
+      "6",
+      "24"
+    ],
+    "correctIndex": 0,
+    "explanation": "8 % 3 equals 2, so the condition is true and the ternary evaluates a * 2 = 16."
+  },
+  {
+    "id": "L3-18",
+    "topic": "Output Tracing — While Loop",
+    "prompt": "Trace the doubling loop until x reaches at least 20. What is printed?",
+    "codeSnippet": "int x = 1, steps = 0;\nwhile (x < 20) {\n    x *= 2;\n    steps++;\n}\nSystem.out.println(x + \" in \" + steps);",
+    "choices": [
+      "16 in 4",
+      "32 in 5",
+      "32 in 4",
+      "20 in 5"
+    ],
+    "correctIndex": 1,
+    "explanation": "x doubles: 2 (1), 4 (2), 8 (3), 16 (4), 32 (5). Since 32 >= 20, the loop terminates and prints 32 in 5."
+  }
+]

@@ -25,7 +25,17 @@ An indie 2D Greek Mythology turn-based Java quiz RPG built with **Java 27**, **J
     - Stages 7–10: **Zeus** *(Final Boss)*
 - **Custom Indie 2D Visuals & Retro Synth Audio**: 60 FPS animated battle canvas, 10 handcrafted pixel-art sprites, 9 Greek arenas, signature attack VFX, screen shake, floating damage numbers, and procedural 8-bit chiptune SFX.
 
-## Running the Game
+## Play Online (GitHub Pages)
+
+The `docs/` folder contains a self-contained **HTML5 Web Edition** sharing the exact same Java question banks, `.wav` music tracks, pixel-art sprites, timers, and Full Play Leaderboards.
+
+To publish your playable link:
+1. Commit and push the `docs/` folder to `main`.
+2. On GitHub, open **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to `Deploy from a branch`, **Branch** to `main`, and folder to `/docs`, then click **Save**.
+4. Share your link: `https://ivanclarion.github.io/quiz-game-java/`
+
+## Running the Desktop JavaFX Game
 
 No global Maven installation is needed — Maven Wrapper (`mvnw.cmd`) is included.
 

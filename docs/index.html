@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Olympus Trials: Java Odyssey — Greek Mythology 2D Quiz RPG</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+
+    <!-- ==================== 1. TITLE SCREEN ==================== -->
+    <section id="screen-title" class="screen active">
+        <div class="title-wrap">
+            <div class="banner-frame">
+                <canvas id="title-canvas" width="1070" height="214"></canvas>
+            </div>
+
+            <h1 class="title-heading">OLYMPUS TRIALS</h1>
+            <p class="subtitle-text">JAVA ODYSSEY &nbsp;•&nbsp; INDIE 2D GREEK MYTHOLOGY QUIZ RPG &nbsp;•&nbsp; 5.0 HP &nbsp;•&nbsp; 30 STAGES</p>
+
+            <button id="btn-full-play" class="gold-btn main-cta">⚔ &nbsp;BEGIN FULL ODYSSEY &nbsp;(LEVEL 1 → 3)</button>
+
+            <div id="title-level-cards" class="level-cards-grid"></div>
+
+            <div class="bottom-controls">
+                <button id="btn-title-leaderboards" class="secondary-btn">🏆 LEADERBOARDS</button>
+                <button id="btn-title-bestiary" class="secondary-btn">📜 MYTHIC BESTIARY &amp; RULES</button>
+                <button id="btn-title-sound" class="secondary-btn">🔊 SOUND: ON</button>
+            </div>
+
+            <div id="title-records" class="badge-pill">BEST SCORE: 0 &nbsp;•&nbsp; BEST STREAK: 0 &nbsp;•&nbsp; OLYMPUS VICTORIES: 0</div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. LEVEL INTRO SCREEN ==================== -->
+    <section id="screen-intro" class="screen">
+        <div class="center-wrap">
+            <div id="intro-act-badge" class="badge-pill">ACT I — SIEGE OF TROY</div>
+            <h2 id="intro-title" class="title-heading intro-heading">LEVEL 1: MORTAL WARRIORS</h2>
+            <p id="intro-meta" class="subtitle-text"></p>
+            <div id="intro-enemies" class="intro-enemies-row"></div>
+            <button id="btn-enter-arena" class="gold-btn">⚔ &nbsp;ENTER STAGE 1 &nbsp;[ENTER]</button>
+        </div>
+    </section>
+
+    <!-- ==================== 3. BATTLE SCREEN ==================== -->
+    <section id="screen-battle" class="screen">
+        <div class="battle-shell">
+            <div class="arena-wrap" id="arena-wrap">
+                <canvas id="battle-canvas" width="1240" height="305"></canvas>
+            </div>
+
+            <div class="utility-bar">
+                <div id="battle-lore" class="lore-text"></div>
+                <div class="utility-right">
+                    <span class="key-hint">[1-4 / A-D] Answer &nbsp;•&nbsp; [Space] Skip &nbsp;•&nbsp; [M] Mute</span>
+                    <button id="btn-battle-sound" class="mini-btn">🔊 SFX ON</button>
+                    <button id="btn-battle-title" class="mini-btn">⌂ TITLE</button>
+                </div>
+            </div>
+
+            <div class="quiz-chamber">
+                <div class="badge-row">
+                    <div class="badge-group">
+                        <span id="battle-topic" class="badge-pill"></span>
+                        <span id="battle-stage" class="badge-pill"></span>
+                    </div>
+                    <span id="battle-damage" class="damage-pill"></span>
+                </div>
+
+                <div id="battle-prompt" class="question-prompt"></div>
+
+                <div id="battle-code-wrap" class="code-scroll hidden">
+                    <pre id="battle-code"></pre>
+                </div>
+
+                <div id="battle-choices" class="choices-grid"></div>
+
+                <!-- Per-Question Countdown Progress Bar (Green -> Yellow -> Red) -->
+                <div class="timer-container">
+                    <div class="timer-header">
+                        <span id="timer-caption" class="timer-caption">⏳ TIME REMAINING</span>
+                        <span id="timer-remaining" class="timer-remaining">0:30</span>
+                    </div>
+                    <div class="timer-track">
+                        <div id="timer-fill" class="timer-fill timer-green"></div>
+                    </div>
+                </div>
+
+                <!-- Auto-Advancing Combat Feedback Banner -->
+                <div id="battle-feedback" class="feedback-banner hidden">
+                    <div class="feedback-text-col">
+                        <div id="feedback-title" class="feedback-title"></div>
+                        <div id="feedback-body" class="feedback-body"></div>
+                        <div class="auto-advance-track">
+                            <div id="auto-advance-fill" class="auto-advance-fill"></div>
+                        </div>
+                    </div>
+                    <button id="btn-skip-feedback" class="secondary-btn skip-btn">SKIP → [SPACE]</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. LEVEL COMPLETE SCREEN ==================== -->
+    <section id="screen-level-complete" class="screen">
+        <div class="center-wrap">
+            <div class="stone-card-glow modal-card-lg center-col">
+                <div id="lc-badge" class="badge-pill">LEVEL PHASE CLEARED</div>
+                <h2 id="lc-title" class="title-heading lc-heading">LEVEL 1 CONQUERED!</h2>
+                <div class="lc-hero-hearts">
+                    <canvas id="lc-hero-canvas" width="76" height="84"></canvas>
+                    <canvas id="lc-hearts-canvas" width="240" height="44"></canvas>
+                </div>
+                <div class="heal-banner">✨ DIVINE AMBROSIA GRANTED — HEALTH FULLY RESTORED TO 5.0 / 5.0 HP! ✨</div>
+                <p id="lc-stats" class="stats-text"></p>
+                <p id="lc-next" class="next-preview-text"></p>
+                <button id="btn-lc-proceed" class="gold-btn">⚔ &nbsp;MARCH TO LEVEL 2 &nbsp;[ENTER]</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. END SCREEN (VICTORY / GAME OVER) ==================== -->
+    <section id="screen-end" class="screen">
+        <div class="center-wrap">
+            <div class="stone-card-glow modal-card-lg center-col">
+                <div id="end-badge" class="badge-pill"></div>
+                <h2 id="end-heading" class="title-heading lc-heading"></h2>
+                <canvas id="end-emblem-canvas" width="130" height="130"></canvas>
+                <p id="end-sub" class="next-preview-text"></p>
+                <div id="end-rank" class="rank-text"></div>
+                <div id="end-lb-status" class="badge-pill"></div>
+                <p id="end-stats" class="stats-text"></p>
+                <div class="end-buttons">
+                    <button id="btn-end-retry" class="gold-btn"></button>
+                    <button id="btn-end-full" class="secondary-btn">⚔ &nbsp;NEW FULL ODYSSEY</button>
+                    <button id="btn-end-leaderboards" class="secondary-btn">🏆 LEADERBOARDS</button>
+                    <button id="btn-end-title" class="secondary-btn">⌂ &nbsp;TITLE SCREEN</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODAL: WARRIOR NAME ENTRY ==================== -->
+    <div id="modal-name" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="stone-card-glow modal-card-sm center-col">
+            <div class="badge-pill">FULL ODYSSEY &nbsp;•&nbsp; RANKED MODE</div>
+            <h2 class="section-heading">ENTER WARRIOR NAME</h2>
+            <p class="modal-hint">Your name, final score, and highest level reached will be recorded on the Olympus Leaderboards.</p>
+            <input id="input-warrior-name" class="name-input" type="text" maxlength="20" placeholder="e.g., Leonidas, Yoshi, Achilles..." autocomplete="off" />
+            <div id="name-error" class="error-text hidden">Please enter your warrior name to start Full Play.</div>
+            <div class="modal-actions">
+                <button id="btn-name-cancel" class="secondary-btn">CANCEL</button>
+                <button id="btn-name-start" class="gold-btn">⚔ &nbsp;START FULL PLAY</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: LEADERBOARDS ==================== -->
+    <div id="modal-leaderboard" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="stone-card-glow modal-card-xl">
+            <h2 class="section-heading">🏆 OLYMPUS LEADERBOARDS</h2>
+            <p class="subtitle-text">Full Play Ranked Hall of Fame &nbsp;•&nbsp; Trial / Practice runs are not recorded.</p>
+            <div class="lb-table-header">
+                <span>RANK</span>
+                <span>NAME</span>
+                <span>SCORE</span>
+                <span>HIGHEST LEVEL</span>
+            </div>
+            <div id="lb-rows" class="lb-rows scroll-area"></div>
+            <div class="modal-footer-right">
+                <button id="btn-lb-close" class="gold-btn">CLOSE LEADERBOARDS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: MYTHIC BESTIARY & RULES ==================== -->
+    <div id="modal-bestiary" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="stone-card-glow modal-card-xl">
+            <h2 class="section-heading">MYTHIC BESTIARY &amp; COMBAT RULES</h2>
+            <div class="rules-box">
+                <p>• You begin with <strong>5.0 Hearts</strong> of Health. Every wrong Java answer or expired timer lets the Greek foe strike you!</p>
+                <p>• <strong>Level 1</strong> (Easy — Basic Java): -1.0 HP, 30s/q &nbsp;|&nbsp; <strong>Level 2</strong> (Medium — Intermediate): -1.5 HP, 60s/q &nbsp;|&nbsp; <strong>Level 3</strong> (Hard — Output Tracing): -2.0 HP, 2 min/q.</p>
+                <p>• Defeating Stage 10 restores your full <strong>5.0 HP</strong> via Divine Ambrosia before advancing to the next tier.</p>
+                <p>• Controls: Click or press <strong>1–4 / A–D</strong> to answer (auto-advances after strike; press <strong>Space/Enter</strong> to skip, <strong>M</strong> to mute).</p>
+            </div>
+            <div id="bestiary-roster" class="bestiary-roster scroll-area"></div>
+            <div class="modal-footer-right">
+                <button id="btn-bestiary-close" class="gold-btn">CLOSE SCROLL</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/arena.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
